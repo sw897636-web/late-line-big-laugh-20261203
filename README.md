@@ -6,9 +6,9 @@
 
 A make.fun bounty entry: one funny line giving an excuse for being late to work, written to `/output/entry.txt` by `main.ts`.
 
-> The bus driver and I agreed I would wait here, and he would drive somewhere else.
+> The bus driver and I agreed he'd go on without me. I'm late.
 
-`main.ts` scores five hand-written candidates against the judge brief's five criteria in order (on-subject, sharp twist in the line itself, fresh, short and punchy, straight-faced and believable) and writes the winner — deterministically, no randomness, no model calls.
+`main.ts` scores ten hand-written candidates against the judge brief's five criteria in order (on-subject, sharp twist in the line itself, fresh, short and punchy, straight-faced and believable) and writes the winner — deterministically, no randomness, no model calls.
 
 Run it with:
 

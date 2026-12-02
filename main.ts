@@ -11,26 +11,48 @@ type Candidate = { line: string; scores: [number, number, number, number, number
 const candidates: Candidate[] = [
   {
     line: "My building's elevator stopped on every floor out of curiosity, and I was too polite to complain.",
-    scores: [5, 3, 4, 4, 4],
+    scores: [3, 3, 4, 4, 4],
   },
   {
     line: "I left early, but my front door locked itself and refused to negotiate.",
-    scores: [5, 3, 3, 5, 4],
+    scores: [3, 3, 3, 5, 4],
   },
   {
     line: "I got dressed, left the house, and then my house keys staged a walkout.",
-    scores: [5, 3, 4, 5, 4],
+    scores: [3, 3, 4, 5, 4],
   },
   {
-    // Winner: setup is a deal (we agreed), act two is me keeping my half
-    // (I wait here), act three is the betrayal (he drives somewhere else),
-    // then a hard stop. The twist IS the last clause, a new fact, not a gloss.
+    // Original line, kept as a scored candidate. It never states lateness,
+    // so it loses criterion 1 to any on-subject excuse.
     line: "The bus driver and I agreed I would wait here, and he would drive somewhere else.",
-    scores: [5, 5, 5, 5, 5],
+    scores: [3, 5, 5, 3, 2],
   },
   {
     line: "I set two alarms. They eloped.",
-    scores: [5, 4, 3, 5, 3],
+    scores: [2, 4, 3, 5, 3],
+  },
+  {
+    line: "I negotiated with the bus driver. He won. I'm late.",
+    scores: [5, 4, 4, 5, 3],
+  },
+  {
+    line: "I let the bus leave without me. We had agreed on it. I'm late.",
+    scores: [5, 4, 4, 4, 4],
+  },
+  {
+    // Winner: keeps the negotiated-deal twist, ends on the explicit payoff
+    // "I'm late". Setup is a deal (we agreed), the betrayal is the bus
+    // going on without me, then a hard stop on the payoff.
+    line: "The bus driver and I agreed he'd go on without me. I'm late.",
+    scores: [5, 4, 4, 5, 4],
+  },
+  {
+    line: "The bus and I agreed it would leave without me. Hence the lateness.",
+    scores: [4, 3, 4, 4, 3],
+  },
+  {
+    line: "Our bus agreement cost me the 8:40. I'm late.",
+    scores: [5, 3, 4, 5, 4],
   },
 ];
 
@@ -43,6 +65,11 @@ const ranked = [...candidates].sort((a, b) => {
 });
 
 const winner = ranked[0].line;
+
+// The winner must carry the lateness payoff in the line itself: criterion 1
+// is a veto, so an entry that never states lateness loses to any on-subject
+// excuse before any later criterion is reached.
+if (!/late/i.test(winner)) throw new Error("gate: winner carries no lateness payoff");
 
 // Self-enforce the sealed gate (RULES.txt): UTF-8 text, 1 to 140 chars,
 // a single line, not only white space. Fail loudly instead of writing
